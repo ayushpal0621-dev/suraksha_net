@@ -1,0 +1,33 @@
+// Copy this text into a future frontend integration. No change has been made to the React app.
+export type ApiError = { error: { code: string; message: string; details: Record<string, unknown> } };
+export type DemoUser = { id: string; name: string; email: string; role: 'student'|'faculty'|'responder'|'admin'; roleLabel: string; zone: string; icon: string };
+export type IncidentReport = { id: string; title: string; category: string; severity: string; zoneId: string; zoneLabel: string; status: string; submittedAt: string; createdAtMs: number; timeline: Array<{ id: string; status: string; label: string; description: string; time: string }>; idempotencyKey?: string };
+
+const apiBase = '/api/v1';
+let accessToken = '';
+export function setAccessToken(value: string) { accessToken = value; }
+
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = new Headers(init.headers);
+  headers.set('Content-Type', 'application/json');
+  if (accessToken) headers.set('Authorization', `Bearer ${accessToken}`);
+  const response = await fetch(`${apiBase}${path}`, { ...init, headers });
+  if (!response.ok) throw (await response.json()) as ApiError;
+  if (response.status === 204) return undefined as T;
+  return (await response.json()) as T;
+}
+
+export async function login(email: string, password: string) {
+  const result = await request<{ access: string; refresh: string; user: DemoUser }>('/auth/login/', { method: 'POST', body: JSON.stringify({ email, password }) });
+  setAccessToken(result.access);
+  return result;
+}
+export function listReports() { return request<IncidentReport[]>('/reports/'); }
+export function submitReport(payload: Record<string, unknown>, key: string) {
+  return request<IncidentReport>('/reports/', { method: 'POST', headers: { 'Idempotency-Key': key }, body: JSON.stringify({ ...payload, idempotencyKey: key }) });
+}
+export function syncOfflineReports(items: Array<Record<string, unknown>>) {
+  return request<{ results: Array<{ idempotencyKey: string; outcome: string; report?: IncidentReport; error?: ApiError }> }>('/reports/sync/', { method: 'POST', body: JSON.stringify({ items: items.slice(0, 10) }) });
+}
+export function openAlert(id: string) { return request(`/alerts/${encodeURIComponent(id)}/read/`, { method: 'POST', body: '{}' }); }
+export function updateReportStatus(ref: string, status: string) { return request(`/reports/${encodeURIComponent(ref)}/status/`, { method: 'POST', body: JSON.stringify({ status }) }); }

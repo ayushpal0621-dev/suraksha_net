@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+@theme {
+  /* Semantic Emergency & Status Colors */
+  --color-emergency: #DC2626;
+  --color-on-emergency: #FFFFFF;
+  --color-emergency-tint: #FEE2E2;
+  --color-on-emergency-tint: #991B1B;
+
+  --color-medical: #E11D48;
+  --color-on-medical: #FFFFFF;
+  --color-medical-tint: #FFE4E6;
+  --color-on-medical-tint: #9F1239;
+
+  --color-fire: #EA5808;
+  --color-on-fire: #212121;
+  --color-fire-tint: #FFEDD5;
+  --color-on-fire-tint: #9A3412;
+
+  --color-security: #7C3AED;
+  --color-on-security: #FFFFFF;
+  --color-security-tint: #EDE9FE;
+  --color-on-security-tint: #5B21B6;
+
+  --color-resolved: #0D9488;
+  --color-on-resolved: #1D1D1D;
+  --color-resolved-tint: #CCFBF1;
+  --color-on-resolved-tint: #115E59;
+
+  --color-warning: #F59E0B;
+  --color-on-warning: #172033;
+  --color-warning-tint: #FEF3C7;
+  --color-on-warning-tint: #92400E;
+
+  --color-announcement: #2563EB;
+  --color-on-announcement: #FFFFFF;
+  --color-announcement-tint: #DBEAFE;
+  --color-on-announcement-tint: #1E40AF;
+
+  --color-confidential: #6D5BD0;
+  --color-on-confidential: #FFFFFF;
+  --color-confidential-tint: #EDE9FE;
+  --color-on-confidential-tint: #4C1D95;
+
+  /* Light Surface Palette */
+  --color-light-primary: #0B1220;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #142238;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #142238;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #E2E8F0;
+  --color-light-on-secondary-container: #172033;
+  --color-light-background: #F4F6FA;
+  --color-light-on-background: #172033;
+  --color-light-surface: #F4F6FA;
+  --color-light-on-surface: #172033;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F8FAFC;
+  --color-light-surface-container: #F1F5F9;
+  --color-light-surface-container-high: #E2E8F0;
+  --color-light-on-surface-variant: #637289;
+  --color-light-outline: #94A3B8;
+  --color-light-outline-variant: #E2E8F0;
+  --color-light-error: #DC2626;
+  --color-light-on-error: #FFFFFF;
+
+  /* Dark Surface Palette */
+  --color-dark-primary: #FFFFFF;
+  --color-dark-on-primary: #0B1220;
+  --color-dark-primary-container: #142238;
+  --color-dark-on-primary-container: #F4F6FA;
+  --color-dark-secondary: #94A3B8;
+  --color-dark-on-secondary: #0B1220;
+  --color-dark-background: #0B1220;
+  --color-dark-on-background: #F4F6FA;
+  --color-dark-surface: #142238;
+  --color-dark-on-surface: #F4F6FA;
+  --color-dark-surface-container-lowest: #0B1220;
+  --color-dark-surface-container-low: #142238;
+  --color-dark-surface-container: #1E293B;
+  --color-dark-surface-container-high: #334155;
+  --color-dark-on-surface-variant: #94A3B8;
+  --color-dark-outline: #475569;
+  --color-dark-outline-variant: #334155;
+  --color-dark-error: #F87171;
+  --color-dark-on-error: #0B1220;
+
+  /* Border Radius */
+  --radius: 8px;
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing Gutters */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 24px;
+
+  /* Typography Families */
+  --font-display: "Inter", sans-serif;
+  --font-headline: "Inter", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  /* Type Scale */
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--letter-spacing: 0px;
+  --text-mono-md--font-weight: 500;
+
+  /* Motion */
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 200ms;
+  --transition-duration-surface-exit: 150ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@keyframes campus-route-flow {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+@keyframes campus-beacon-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.45);
+  }
+}
+
+.campus-map-grid path {
+  fill: none;
+  stroke: #b9cce0;
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.campus-map-route path {
+  fill: none;
+  stroke: #d04436;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 18 12;
+  animation: campus-route-flow 2.8s linear infinite;
+  opacity: 0.9;
+}
+
+.campus-map-nodes circle {
+  fill: #fff;
+  stroke: #d04436;
+  stroke-width: 4;
+}
+
+.campus-map-block {
+  cursor: pointer;
+  outline: none;
+  transition: filter 180ms ease-out;
+}
+
+.campus-map-block:hover,
+.campus-map-block:focus-visible {
+  filter: brightness(1.08) drop-shadow(0 8px 8px rgb(28 52 78 / 22%));
+}
+
+.campus-map-block.is-selected {
+  filter: brightness(1.08) drop-shadow(0 8px 8px rgb(28 52 78 / 30%));
+}
+
+.campus-map-block-label {
+  fill: #172033;
+  font: 700 17px Inter, Arial, sans-serif;
+  pointer-events: none;
+}
+
+.campus-map-block-subtitle {
+  fill: #516982;
+  font: 600 12px Inter, Arial, sans-serif;
+  pointer-events: none;
+}
+
+.campus-map-selection {
+  fill: none;
+  stroke: #172033;
+  stroke-width: 3;
+  stroke-dasharray: 5 5;
+  pointer-events: none;
+}
+
+.campus-map-beacon-halo {
+  fill: #e95545;
+  opacity: 0.3;
+}
+
+.campus-map-beacon {
+  fill: #e95545;
+  stroke: #fff;
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: campus-beacon-pulse 1.6s ease-in-out infinite;
+}
+
+.campus-map-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #d04436;
+  box-shadow: 0 0 0 4px rgb(208 68 54 / 16%);
+  animation: campus-beacon-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campus-map-route path,
+  .campus-map-beacon,
+  .campus-map-status-dot {
+    animation: none;
+  }
+}

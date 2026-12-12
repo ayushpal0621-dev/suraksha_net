@@ -1,0 +1,8 @@
+[
+  {"slug":"block-b","short_name":"Block B","full_name":"Block B — Science & Labs","display_order":2,"adjacent_slugs":["block-a","library"]},
+  {"slug":"block-a","short_name":"Block A","full_name":"Block A — Main Academic","display_order":1,"adjacent_slugs":["block-b","library"]},
+  {"slug":"library","short_name":"Library","full_name":"Library — Central Reading Hall","display_order":3,"adjacent_slugs":["block-a","block-b","canteen"]},
+  {"slug":"hostel","short_name":"Hostel","full_name":"Hostel — Residential Wings","display_order":4,"adjacent_slugs":["canteen","playground"]},
+  {"slug":"canteen","short_name":"Canteen","full_name":"Canteen — Dining Plaza","display_order":5,"adjacent_slugs":["library","hostel","playground"]},
+  {"slug":"playground","short_name":"Playground","full_name":"Playground — Sports Complex","display_order":6,"adjacent_slugs":["hostel","canteen"]}
+]

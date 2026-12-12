@@ -1,0 +1,4 @@
+aws_region     = "ap-south-1"
+name_prefix    = "suraksha-net"
+retention_days = 180
+internal_api_base_url = "https://api.example.edu"

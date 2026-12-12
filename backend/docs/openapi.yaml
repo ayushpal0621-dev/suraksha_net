@@ -1,0 +1,2768 @@
+openapi: 3.0.3
+info:
+  title: SURAKSHA NET API
+  version: 1.0.0
+  description: SURAKSHA NET is a prototype that does not replace official emergency
+    services. All seeded demonstration records are simulated — no real emergency is
+    triggered.
+paths:
+  /api/v1/admin/analytics/:
+    get:
+      operationId: api_v1_admin_analytics_retrieve
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/admin/audit/:
+    get:
+      operationId: api_v1_admin_audit_retrieve
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/admin/category-policies/:
+    get:
+      operationId: api_v1_admin_category_policies_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCategoryPolicyList'
+          description: ''
+    post:
+      operationId: api_v1_admin_category_policies_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryPolicy'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoryPolicy'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoryPolicy'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryPolicy'
+          description: ''
+  /api/v1/admin/category-policies/{category}/:
+    get:
+      operationId: api_v1_admin_category_policies_retrieve
+      parameters:
+      - in: path
+        name: category
+        schema:
+          enum:
+          - fire
+          - medical
+          - sos
+          - security
+          - confidential
+          type: string
+          description: |-
+            * `fire` - Fire
+            * `medical` - Medical
+            * `sos` - SOS
+            * `security` - Security
+            * `confidential` - Confidential
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryPolicy'
+          description: ''
+    put:
+      operationId: api_v1_admin_category_policies_update
+      parameters:
+      - in: path
+        name: category
+        schema:
+          enum:
+          - fire
+          - medical
+          - sos
+          - security
+          - confidential
+          type: string
+          description: |-
+            * `fire` - Fire
+            * `medical` - Medical
+            * `sos` - SOS
+            * `security` - Security
+            * `confidential` - Confidential
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryPolicy'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoryPolicy'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoryPolicy'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryPolicy'
+          description: ''
+    patch:
+      operationId: api_v1_admin_category_policies_partial_update
+      parameters:
+      - in: path
+        name: category
+        schema:
+          enum:
+          - fire
+          - medical
+          - sos
+          - security
+          - confidential
+          type: string
+          description: |-
+            * `fire` - Fire
+            * `medical` - Medical
+            * `sos` - SOS
+            * `security` - Security
+            * `confidential` - Confidential
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryPolicy'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryPolicy'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoryPolicy'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryPolicy'
+          description: ''
+    delete:
+      operationId: api_v1_admin_category_policies_destroy
+      parameters:
+      - in: path
+        name: category
+        schema:
+          enum:
+          - fire
+          - medical
+          - sos
+          - security
+          - confidential
+          type: string
+          description: |-
+            * `fire` - Fire
+            * `medical` - Medical
+            * `sos` - SOS
+            * `security` - Security
+            * `confidential` - Confidential
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/contacts/:
+    get:
+      operationId: api_v1_admin_contacts_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEmergencyContactAdminList'
+          description: ''
+    post:
+      operationId: api_v1_admin_contacts_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactAdmin'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactAdmin'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactAdmin'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmergencyContactAdmin'
+          description: ''
+  /api/v1/admin/contacts/{slug}/:
+    get:
+      operationId: api_v1_admin_contacts_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        description: A unique value identifying this emergency contact.
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmergencyContactAdmin'
+          description: ''
+    put:
+      operationId: api_v1_admin_contacts_update
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        description: A unique value identifying this emergency contact.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactAdmin'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactAdmin'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactAdmin'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmergencyContactAdmin'
+          description: ''
+    patch:
+      operationId: api_v1_admin_contacts_partial_update
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        description: A unique value identifying this emergency contact.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEmergencyContactAdmin'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEmergencyContactAdmin'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEmergencyContactAdmin'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmergencyContactAdmin'
+          description: ''
+    delete:
+      operationId: api_v1_admin_contacts_destroy
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        description: A unique value identifying this emergency contact.
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/contacts/{slug}/verify/:
+    post:
+      operationId: api_v1_admin_contacts_verify_create
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        description: A unique value identifying this emergency contact.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactAdmin'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactAdmin'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmergencyContactAdmin'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmergencyContactAdmin'
+          description: ''
+  /api/v1/admin/demo/reset/:
+    post:
+      operationId: api_v1_admin_demo_reset_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/admin/demo/simulate-failure/:
+    post:
+      operationId: api_v1_admin_demo_simulate_failure_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/admin/notifications/:
+    get:
+      operationId: api_v1_admin_notifications_retrieve
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/admin/notifications/{job_id}/retry/:
+    post:
+      operationId: api_v1_admin_notifications_retry_create
+      parameters:
+      - in: path
+        name: job_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/admin/routing-overrides/:
+    get:
+      operationId: api_v1_admin_routing_overrides_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedZoneRoutingOverrideList'
+          description: ''
+    post:
+      operationId: api_v1_admin_routing_overrides_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ZoneRoutingOverride'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ZoneRoutingOverride'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ZoneRoutingOverride'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneRoutingOverride'
+          description: ''
+  /api/v1/admin/routing-overrides/{id}/:
+    get:
+      operationId: api_v1_admin_routing_overrides_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this zone routing override.
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneRoutingOverride'
+          description: ''
+    put:
+      operationId: api_v1_admin_routing_overrides_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this zone routing override.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ZoneRoutingOverride'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ZoneRoutingOverride'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ZoneRoutingOverride'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneRoutingOverride'
+          description: ''
+    patch:
+      operationId: api_v1_admin_routing_overrides_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this zone routing override.
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedZoneRoutingOverride'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedZoneRoutingOverride'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedZoneRoutingOverride'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneRoutingOverride'
+          description: ''
+    delete:
+      operationId: api_v1_admin_routing_overrides_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this zone routing override.
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/settings/:
+    get:
+      operationId: api_v1_admin_settings_retrieve
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    patch:
+      operationId: api_v1_admin_settings_partial_update
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/admin/zones/:
+    get:
+      operationId: api_v1_admin_zones_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedZoneAdminList'
+          description: ''
+    post:
+      operationId: api_v1_admin_zones_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ZoneAdmin'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ZoneAdmin'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ZoneAdmin'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneAdmin'
+          description: ''
+  /api/v1/admin/zones/{slug}/:
+    get:
+      operationId: api_v1_admin_zones_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneAdmin'
+          description: ''
+    put:
+      operationId: api_v1_admin_zones_update
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ZoneAdmin'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ZoneAdmin'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ZoneAdmin'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneAdmin'
+          description: ''
+    patch:
+      operationId: api_v1_admin_zones_partial_update
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedZoneAdmin'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedZoneAdmin'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedZoneAdmin'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneAdmin'
+          description: ''
+    delete:
+      operationId: api_v1_admin_zones_destroy
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/zones/{slug}/adjacency/:
+    post:
+      operationId: api_v1_admin_zones_adjacency_create
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ZoneAdmin'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ZoneAdmin'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ZoneAdmin'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneAdmin'
+          description: ''
+  /api/v1/alerts/:
+    get:
+      operationId: api_v1_alerts_list
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AlertItem'
+          description: ''
+  /api/v1/alerts/{alert_id}/:
+    get:
+      operationId: api_v1_alerts_retrieve
+      parameters:
+      - in: path
+        name: alert_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertItem'
+          description: ''
+  /api/v1/alerts/{alert_id}/read/:
+    post:
+      operationId: api_v1_alerts_read_create
+      parameters:
+      - in: path
+        name: alert_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/alerts/read-all/:
+    post:
+      operationId: api_v1_alerts_read_all_create
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/alerts/unread-count/:
+    get:
+      operationId: api_v1_alerts_unread_count_retrieve
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/config/:
+    get:
+      operationId: api_v1_auth_config_retrieve
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthConfig'
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: api_v1_auth_login_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: api_v1_auth_logout_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RefreshInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RefreshInput'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: No content
+  /api/v1/auth/me/:
+    get:
+      operationId: api_v1_auth_me_retrieve
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DemoUser'
+          description: ''
+  /api/v1/auth/refresh/:
+    post:
+      operationId: api_v1_auth_refresh_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RefreshInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RefreshInput'
+        required: true
+      security:
+      - bearerAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenPairResponse'
+          description: ''
+  /api/v1/contacts/:
+    get:
+      operationId: api_v1_contacts_list
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EmergencyContact'
+          description: ''
+  /api/v1/dashboard/summary/:
+    get:
+      operationId: api_v1_dashboard_summary_retrieve
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/meta/:
+    get:
+      operationId: api_v1_meta_retrieve
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Meta'
+          description: ''
+  /api/v1/ping/:
+    get:
+      operationId: api_v1_ping_retrieve
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      - {}
+      responses:
+        '204':
+          description: No content
+  /api/v1/reports/:
+    get:
+      operationId: api_v1_reports_list
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IncidentReport'
+          description: ''
+    post:
+      operationId: api_v1_reports_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReportCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReportCreate'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentReport'
+          description: ''
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentReport'
+          description: ''
+  /api/v1/reports/{ref}/:
+    get:
+      operationId: api_v1_reports_retrieve
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentReport'
+          description: ''
+  /api/v1/reports/{ref}/accept/:
+    post:
+      operationId: api_v1_reports_accept_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentReport'
+          description: ''
+  /api/v1/reports/{ref}/acknowledge/:
+    post:
+      operationId: api_v1_reports_acknowledge_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentReport'
+          description: ''
+  /api/v1/reports/{ref}/assign/:
+    post:
+      operationId: api_v1_reports_assign_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignmentInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssignmentInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssignmentInput'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/{ref}/close/:
+    post:
+      operationId: api_v1_reports_close_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentReport'
+          description: ''
+  /api/v1/reports/{ref}/evidence/:
+    get:
+      operationId: api_v1_reports_evidence_retrieve
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/{ref}/evidence/confirm/:
+    post:
+      operationId: api_v1_reports_evidence_confirm_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvidenceConfirm'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EvidenceConfirm'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EvidenceConfirm'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/{ref}/evidence/presign/:
+    post:
+      operationId: api_v1_reports_evidence_presign_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvidencePresign'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EvidencePresign'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EvidencePresign'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/{ref}/evidence/upload/:
+    post:
+      operationId: api_v1_reports_evidence_upload_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EvidenceUpload'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EvidenceUpload'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/{ref}/flag/:
+    post:
+      operationId: api_v1_reports_flag_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FlagInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FlagInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FlagInput'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentReport'
+          description: ''
+  /api/v1/reports/{ref}/notes/:
+    post:
+      operationId: api_v1_reports_notes_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NoteInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/NoteInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NoteInput'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/{ref}/override-audience/:
+    post:
+      operationId: api_v1_reports_override_audience_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AudienceOverride'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AudienceOverride'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AudienceOverride'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/{ref}/reissue-alert/:
+    post:
+      operationId: api_v1_reports_reissue_alert_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/{ref}/reopen/:
+    post:
+      operationId: api_v1_reports_reopen_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentReport'
+          description: ''
+  /api/v1/reports/{ref}/severity/:
+    post:
+      operationId: api_v1_reports_severity_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SeverityInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SeverityInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SeverityInput'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentReport'
+          description: ''
+  /api/v1/reports/{ref}/staff/:
+    get:
+      operationId: api_v1_reports_staff_retrieve
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/reports/{ref}/status/:
+    post:
+      operationId: api_v1_reports_status_create
+      parameters:
+      - in: path
+        name: ref
+        schema:
+          type: string
+        required: true
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StatusUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StatusUpdate'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentReport'
+          description: ''
+  /api/v1/reports/sync/:
+    post:
+      operationId: api_v1_reports_sync_create
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SyncInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SyncInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SyncInput'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/responder/inbox/:
+    get:
+      operationId: api_v1_responder_inbox_list
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResponderInboxItem'
+          description: ''
+  /api/v1/zones/:
+    get:
+      operationId: api_v1_zones_list
+      tags:
+      - api
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ZoneInfo'
+          description: ''
+  /internal/escalations/tick/:
+    post:
+      operationId: internal_escalations_tick_create
+      tags:
+      - internal
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /internal/sms-receipts/:
+    post:
+      operationId: internal_sms_receipts_create
+      tags:
+      - internal
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReceiptInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReceiptInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReceiptInput'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /webhooks/sns/:
+    post:
+      operationId: webhooks_sns_create
+      tags:
+      - webhooks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+components:
+  schemas:
+    AlertCategory:
+      enum:
+      - fire
+      - medical
+      - announcement
+      - resolved
+      - security
+      - sos
+      type: string
+      description: |-
+        * `fire` - Fire
+        * `medical` - Medical
+        * `announcement` - Announcement
+        * `resolved` - Resolved
+        * `security` - Security
+        * `sos` - SOS
+    AlertItem:
+      type: object
+      properties:
+        id:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        category:
+          $ref: '#/components/schemas/AlertCategory'
+        badgeLabel:
+          type: string
+        detailBadgeLabel:
+          type: string
+        statusBadge:
+          type: string
+        title:
+          type: string
+          maxLength: 120
+        dashboardTitle:
+          type: string
+        summary:
+          type: string
+          maxLength: 240
+        dashboardSummary:
+          type: string
+        fullBody:
+          type: string
+        timeLabel:
+          type: string
+          readOnly: true
+        dashboardTimeLabel:
+          type: string
+          readOnly: true
+        timestampMono:
+          type: string
+          readOnly: true
+        unread:
+          type: boolean
+          readOnly: true
+        affectedZones: {}
+        instructions: {}
+        zoneId:
+          type: string
+        showOnDashboard:
+          type: boolean
+      required:
+      - affectedZones
+      - badgeLabel
+      - category
+      - dashboardSummary
+      - dashboardTimeLabel
+      - dashboardTitle
+      - detailBadgeLabel
+      - fullBody
+      - id
+      - showOnDashboard
+      - statusBadge
+      - summary
+      - timeLabel
+      - timestampMono
+      - title
+      - unread
+      - zoneId
+    AssignmentInput:
+      type: object
+      properties:
+        userId:
+          type: integer
+          minimum: 1
+      required:
+      - userId
+    AudienceOverride:
+      type: object
+      properties:
+        zoneIds:
+          type: array
+          items:
+            type: string
+            maxLength: 80
+            pattern: ^[-a-zA-Z0-9_]+$
+          maxItems: 6
+          minItems: 1
+        reason:
+          type: string
+          maxLength: 500
+      required:
+      - reason
+      - zoneIds
+    AuthConfig:
+      type: object
+      properties:
+        provider:
+          type: string
+        region:
+          type: string
+        userPoolId:
+          type: string
+        clientId:
+          type: string
+      required:
+      - clientId
+      - provider
+      - region
+      - userPoolId
+    CategoryPolicy:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        category:
+          $ref: '#/components/schemas/IncidentCategory'
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        zoneAlertEnabled:
+          type: boolean
+        includeAdjacent:
+          type: boolean
+        notifyRoles:
+          type: array
+          items:
+            type: string
+        smsToResponders:
+          type: boolean
+        smsToZoneRecipients:
+          type: boolean
+        escalationEnabled:
+          type: boolean
+        escalationTimeoutSeconds:
+          type: integer
+        maxEscalationLevels:
+          type: integer
+        defaultTitle:
+          type: string
+        summaryTemplate:
+          type: string
+        bodyTemplate:
+          type: string
+        instructions:
+          type: array
+          items:
+            type: string
+            maxLength: 240
+      required:
+      - bodyTemplate
+      - category
+      - defaultTitle
+      - escalationEnabled
+      - escalationTimeoutSeconds
+      - id
+      - includeAdjacent
+      - maxEscalationLevels
+      - notifyRoles
+      - severity
+      - smsToResponders
+      - smsToZoneRecipients
+      - summaryTemplate
+      - zoneAlertEnabled
+    ContentTypeEnum:
+      enum:
+      - image/jpeg
+      - image/png
+      type: string
+      description: |-
+        * `image/jpeg` - image/jpeg
+        * `image/png` - image/png
+    DemoUser:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        roleLabel:
+          type: string
+        zone:
+          type: string
+        icon:
+          type: string
+      required:
+      - email
+      - icon
+      - id
+      - name
+      - role
+      - roleLabel
+      - zone
+    EmergencyContact:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          maxLength: 120
+        department:
+          type: string
+          maxLength: 160
+        phoneDisplay:
+          type: string
+        phoneHref:
+          type: string
+          readOnly: true
+        verified:
+          type: boolean
+      required:
+      - department
+      - id
+      - name
+      - phoneDisplay
+      - phoneHref
+    EmergencyContactAdmin:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 32
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 120
+        department:
+          type: string
+          maxLength: 160
+        phoneE164:
+          type: string
+        phoneDisplay:
+          type: string
+        displayOrder:
+          type: integer
+        ownerName:
+          type: string
+        verified:
+          type: boolean
+          readOnly: true
+        isActive:
+          type: boolean
+      required:
+      - department
+      - name
+      - phoneDisplay
+      - phoneE164
+      - slug
+      - verified
+    EvidenceConfirm:
+      type: object
+      properties:
+        key:
+          type: string
+          maxLength: 512
+        photoName:
+          type: string
+          maxLength: 180
+        contentType:
+          $ref: '#/components/schemas/ContentTypeEnum'
+        size:
+          type: integer
+          maximum: 5242880
+          minimum: 1
+      required:
+      - contentType
+      - key
+      - size
+    EvidencePresign:
+      type: object
+      properties:
+        contentType:
+          $ref: '#/components/schemas/ContentTypeEnum'
+        photoName:
+          type: string
+          maxLength: 180
+        size:
+          type: integer
+          maximum: 5242880
+          minimum: 1
+      required:
+      - contentType
+      - size
+    EvidenceUpload:
+      type: object
+      properties:
+        token:
+          type: string
+        file:
+          type: string
+          format: uri
+      required:
+      - file
+      - token
+    FlagInput:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 500
+      required:
+      - reason
+    InboxStateEnum:
+      enum:
+      - new
+      - acknowledged
+      - escalated
+      - awaiting_action
+      type: string
+      description: |-
+        * `new` - new
+        * `acknowledged` - acknowledged
+        * `escalated` - escalated
+        * `awaiting_action` - awaiting_action
+    IncidentCategory:
+      enum:
+      - fire
+      - medical
+      - sos
+      - security
+      - confidential
+      type: string
+      description: |-
+        * `fire` - Fire
+        * `medical` - Medical
+        * `sos` - SOS
+        * `security` - Security
+        * `confidential` - Confidential
+    IncidentReport:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+          maxLength: 120
+        category:
+          $ref: '#/components/schemas/IncidentCategory'
+        severity:
+          type: string
+          readOnly: true
+        zoneId:
+          type: string
+        zoneLabel:
+          type: string
+        locationDetail:
+          type: string
+        description:
+          type: string
+          maxLength: 1000
+        status:
+          $ref: '#/components/schemas/IncidentStatus'
+        submittedAt:
+          type: string
+          readOnly: true
+        submittedAtIso:
+          type: string
+          format: date-time
+        createdAtMs:
+          type: integer
+          readOnly: true
+        timeline:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimelineEntry'
+          readOnly: true
+        idempotencyKey:
+          type: string
+        photoDataUrl:
+          type: string
+          readOnly: true
+        photoUrl:
+          type: string
+          readOnly: true
+        photoName:
+          type: string
+          readOnly: true
+      required:
+      - category
+      - createdAtMs
+      - id
+      - photoDataUrl
+      - photoName
+      - photoUrl
+      - severity
+      - submittedAt
+      - submittedAtIso
+      - timeline
+      - title
+      - zoneId
+      - zoneLabel
+    IncidentStatus:
+      enum:
+      - alerting
+      - acknowledged
+      - in_progress
+      - resolved
+      - closed
+      type: string
+      description: |-
+        * `alerting` - Alerting
+        * `acknowledged` - Acknowledged
+        * `in_progress` - Response In Progress
+        * `resolved` - Resolved
+        * `closed` - Closed
+    LoginInput:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - password
+    LoginResponse:
+      type: object
+      properties:
+        access:
+          type: string
+        refresh:
+          type: string
+        user:
+          $ref: '#/components/schemas/DemoUser'
+      required:
+      - access
+      - refresh
+      - user
+    Meta:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/MetaCategory'
+        statuses:
+          type: array
+          items:
+            type: string
+        zones:
+          type: array
+          items:
+            $ref: '#/components/schemas/MetaZone'
+        demoMode:
+          type: boolean
+        authProvider:
+          type: string
+        smsEnabled:
+          type: boolean
+        version:
+          type: string
+        prototypeNotice:
+          type: string
+      required:
+      - authProvider
+      - categories
+      - demoMode
+      - prototypeNotice
+      - smsEnabled
+      - statuses
+      - version
+      - zones
+    MetaCategory:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        severity:
+          type: string
+        defaultTitle:
+          type: string
+      required:
+      - defaultTitle
+      - id
+      - label
+      - severity
+    MetaZone:
+      type: object
+      properties:
+        id:
+          type: string
+        shortName:
+          type: string
+        fullName:
+          type: string
+      required:
+      - fullName
+      - id
+      - shortName
+    NoteInput:
+      type: object
+      properties:
+        body:
+          type: string
+          maxLength: 2000
+      required:
+      - body
+    PaginatedCategoryPolicyList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoryPolicy'
+    PaginatedEmergencyContactAdminList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmergencyContactAdmin'
+    PaginatedZoneAdminList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ZoneAdmin'
+    PaginatedZoneRoutingOverrideList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ZoneRoutingOverride'
+    PatchedCategoryPolicy:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        category:
+          $ref: '#/components/schemas/IncidentCategory'
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        zoneAlertEnabled:
+          type: boolean
+        includeAdjacent:
+          type: boolean
+        notifyRoles:
+          type: array
+          items:
+            type: string
+        smsToResponders:
+          type: boolean
+        smsToZoneRecipients:
+          type: boolean
+        escalationEnabled:
+          type: boolean
+        escalationTimeoutSeconds:
+          type: integer
+        maxEscalationLevels:
+          type: integer
+        defaultTitle:
+          type: string
+        summaryTemplate:
+          type: string
+        bodyTemplate:
+          type: string
+        instructions:
+          type: array
+          items:
+            type: string
+            maxLength: 240
+    PatchedEmergencyContactAdmin:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 32
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 120
+        department:
+          type: string
+          maxLength: 160
+        phoneE164:
+          type: string
+        phoneDisplay:
+          type: string
+        displayOrder:
+          type: integer
+        ownerName:
+          type: string
+        verified:
+          type: boolean
+          readOnly: true
+        isActive:
+          type: boolean
+    PatchedZoneAdmin:
+      type: object
+      properties:
+        id:
+          type: string
+        shortName:
+          type: string
+        fullName:
+          type: string
+        displayOrder:
+          type: integer
+        isActive:
+          type: boolean
+    PatchedZoneRoutingOverride:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        category:
+          $ref: '#/components/schemas/IncidentCategory'
+        zone:
+          type: string
+        affectedZones:
+          type: array
+          items:
+            type: string
+    ReceiptInput:
+      type: object
+      properties:
+        jobId:
+          type: string
+          format: uuid
+        delivered:
+          type: boolean
+        providerMessageId:
+          type: string
+          maxLength: 160
+        errorCode:
+          type: string
+          maxLength: 80
+      required:
+      - delivered
+    RefreshInput:
+      type: object
+      properties:
+        refresh:
+          type: string
+      required:
+      - refresh
+    ReportCreate:
+      type: object
+      properties:
+        category:
+          $ref: '#/components/schemas/IncidentCategory'
+        zoneId:
+          type: string
+          maxLength: 80
+          pattern: ^[-a-zA-Z0-9_]+$
+        description:
+          type: string
+          maxLength: 1000
+        locationDetail:
+          type: string
+          maxLength: 120
+        title:
+          type: string
+          maxLength: 120
+        photoDataUrl:
+          type: string
+        photoName:
+          type: string
+          maxLength: 180
+        idempotencyKey:
+          type: string
+          maxLength: 128
+      required:
+      - category
+      - zoneId
+    ResponderInboxItem:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+          maxLength: 120
+        category:
+          $ref: '#/components/schemas/IncidentCategory'
+        severity:
+          type: string
+          readOnly: true
+        zoneId:
+          type: string
+        zoneLabel:
+          type: string
+        locationDetail:
+          type: string
+        description:
+          type: string
+          maxLength: 1000
+        status:
+          $ref: '#/components/schemas/IncidentStatus'
+        submittedAt:
+          type: string
+          readOnly: true
+        submittedAtIso:
+          type: string
+          format: date-time
+        createdAtMs:
+          type: integer
+          readOnly: true
+        timeline:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimelineEntry'
+          readOnly: true
+        idempotencyKey:
+          type: string
+        photoDataUrl:
+          type: string
+          readOnly: true
+        photoUrl:
+          type: string
+          readOnly: true
+        photoName:
+          type: string
+          readOnly: true
+        inboxState:
+          $ref: '#/components/schemas/InboxStateEnum'
+        unacknowledgedForSeconds:
+          type: integer
+          minimum: 0
+      required:
+      - category
+      - createdAtMs
+      - id
+      - inboxState
+      - photoDataUrl
+      - photoName
+      - photoUrl
+      - severity
+      - submittedAt
+      - submittedAtIso
+      - timeline
+      - title
+      - unacknowledgedForSeconds
+      - zoneId
+      - zoneLabel
+    RoleEnum:
+      enum:
+      - student
+      - faculty
+      - responder
+      - admin
+      type: string
+      description: |-
+        * `student` - Student
+        * `faculty` - Faculty
+        * `responder` - Responder
+        * `admin` - Admin
+    SeverityEnum:
+      enum:
+      - critical
+      - high
+      - medium
+      - low
+      type: string
+      description: |-
+        * `critical` - Critical
+        * `high` - High
+        * `medium` - Medium
+        * `low` - Low
+    SeverityInput:
+      type: object
+      properties:
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        reason:
+          type: string
+          maxLength: 500
+      required:
+      - reason
+      - severity
+    StatusUpdate:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/StatusUpdateStatus'
+        note:
+          type: string
+          maxLength: 500
+      required:
+      - status
+    StatusUpdateStatus:
+      enum:
+      - in_progress
+      - resolved
+      type: string
+      description: |-
+        * `in_progress` - in_progress
+        * `resolved` - resolved
+    SyncInput:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReportCreate'
+      required:
+      - items
+    TimelineEntry:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          readOnly: true
+        label:
+          type: string
+          maxLength: 80
+        description:
+          type: string
+          maxLength: 500
+        time:
+          type: string
+          readOnly: true
+      required:
+      - description
+      - id
+      - label
+      - status
+      - time
+    TokenPairResponse:
+      type: object
+      properties:
+        access:
+          type: string
+        refresh:
+          type: string
+      required:
+      - access
+    ZoneAdmin:
+      type: object
+      properties:
+        id:
+          type: string
+        shortName:
+          type: string
+        fullName:
+          type: string
+        displayOrder:
+          type: integer
+        isActive:
+          type: boolean
+      required:
+      - fullName
+      - shortName
+    ZoneInfo:
+      type: object
+      properties:
+        id:
+          type: string
+        shortName:
+          type: string
+        fullName:
+          type: string
+        adjacentIds:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        routingNote:
+          type: string
+          readOnly: true
+      required:
+      - adjacentIds
+      - fullName
+      - id
+      - routingNote
+      - shortName
+    ZoneRoutingOverride:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        category:
+          $ref: '#/components/schemas/IncidentCategory'
+        zone:
+          type: string
+        affectedZones:
+          type: array
+          items:
+            type: string
+      required:
+      - affectedZones
+      - category
+      - id
+      - zone
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -1,0 +1,1 @@
+"""Evidence object validation handler."""

@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S06 Report Emergency — SURAKSHA NET</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d4b3a9fd705e0725===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emergency': '#DC2626',
+        'on-emergency': '#FFFFFF',
+        'emergency-tint': '#FEE2E2',
+        'on-emergency-tint': '#991B1B',
+        'medical': '#E11D48',
+        'on-medical': '#FFFFFF',
+        'medical-tint': '#FFE4E6',
+        'on-medical-tint': '#9F1239',
+        'fire': '#EA5808',
+        'on-fire': '#212121',
+        'fire-tint': '#FFEDD5',
+        'on-fire-tint': '#9A3412',
+        'security': '#7C3AED',
+        'on-security': '#FFFFFF',
+        'security-tint': '#EDE9FE',
+        'on-security-tint': '#5B21B6',
+        'resolved': '#0D9488',
+        'on-resolved': '#1D1D1D',
+        'resolved-tint': '#CCFBF1',
+        'on-resolved-tint': '#115E59',
+        'warning': '#F59E0B',
+        'on-warning': '#172033',
+        'warning-tint': '#FEF3C7',
+        'on-warning-tint': '#92400E',
+        'announcement': '#2563EB',
+        'on-announcement': '#FFFFFF',
+        'announcement-tint': '#DBEAFE',
+        'on-announcement-tint': '#1E40AF',
+        'confidential': '#6D5BD0',
+        'on-confidential': '#FFFFFF',
+        'confidential-tint': '#EDE9FE',
+        'on-confidential-tint': '#4C1D95',
+        'light-primary': '#0B1220',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#142238',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#142238',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#172033',
+        'light-background': '#F4F6FA',
+        'light-on-background': '#172033',
+        'light-surface': '#F4F6FA',
+        'light-on-surface': '#172033',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface-variant': '#637289',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#0B1220',
+        'dark-primary-container': '#142238',
+        'dark-on-primary-container': '#F4F6FA',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0B1220',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F4F6FA',
+        'dark-surface': '#142238',
+        'dark-on-surface': '#F4F6FA',
+        'dark-surface-container-lowest': '#0B1220',
+        'dark-surface-container-low': '#142238',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#334155',
+        'dark-error': '#F87171',
+        'dark-on-error': '#0B1220',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body min-h-screen flex flex-col justify-between">
+
+  <div role="status" class="w-full bg-warning-tint border-b border-warning text-on-warning-tint px-gutter-md py-gutter-xs flex items-center justify-center gap-gutter-xs">
+    <span class="material-symbols-outlined text-body-md" aria-hidden="true">science</span>
+    <span data-design-text-token="label-sm">DEMO MODE — SIMULATED DATA</span>
+  </div>
+
+  <!-- Contextual Back Header -->
+  <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+    <a href="#" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded text-light-on-surface" aria-label="Back to Student Dashboard">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+    </a>
+    <h1 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Report Emergency</h1>
+    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-resolved-tint text-on-resolved-tint">
+      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">wifi</span>
+      <span data-design-text-token="label-sm">Online</span>
+    </span>
+  </header>
+
+  <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+    <form class="flex flex-col gap-gutter-lg" onsubmit="return false;">
+
+      <!-- Category Selection -->
+      <fieldset class="flex flex-col gap-gutter-sm">
+        <legend data-design-text-token="label-lg" class="text-light-on-surface mb-gutter-xs">1. Emergency Category *</legend>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="min-h-[56px] p-gutter-md rounded-md border-2 border-fire bg-fire-tint text-on-fire-tint flex items-center gap-gutter-sm text-left">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="label-lg">Fire</span>
+          </button>
+          <button type="button" class="min-h-[56px] p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex items-center gap-gutter-sm text-left">
+            <span class="material-symbols-outlined text-medical text-title-lg" aria-hidden="true">cardiology</span>
+            <span data-design-text-token="label-lg">Medical</span>
+          </button>
+          <button type="button" class="min-h-[56px] p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex items-center gap-gutter-sm text-left">
+            <span class="material-symbols-outlined text-emergency text-title-lg" aria-hidden="true">e911_emergency</span>
+            <span data-design-text-token="label-lg">SOS</span>
+          </button>
+          <button type="button" class="min-h-[56px] p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex items-center gap-gutter-sm text-left">
+            <span class="material-symbols-outlined text-security text-title-lg" aria-hidden="true">shield</span>
+            <span data-design-text-token="label-lg">Security</span>
+          </button>
+          <button type="button" class="col-span-2 min-h-[52px] p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface flex items-center justify-between gap-gutter-sm text-left">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-confidential text-title-lg" aria-hidden="true">lock</span>
+              <span data-design-text-token="label-lg">Confidential Report</span>
+            </div>
+            <span data-design-text-token="body-sm" class="text-light-on-surface-variant">Admin &amp; designated only</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <!-- Zone Selector -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="text-light-on-surface">2. Campus Zone *</span>
+        <select class="min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <option selected>Block B — Science &amp; Labs</option>
+          <option>Block A — Main Academic</option>
+          <option>Library — Central Reading Hall</option>
+          <option>Hostel — Residential Wings</option>
+          <option>Canteen — Dining Plaza</option>
+          <option>Playground — Sports Complex</option>
+        </select>
+        <span data-design-text-token="body-sm" class="text-light-on-surface-variant">Routes to Block B and adjacent Block A &amp; Library responders.</span>
+      </label>
+
+      <!-- Optional Description -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="text-light-on-surface">3. What is happening? (Optional)</span>
+        <textarea rows="3" placeholder="Floor, room number, or immediate hazard details..." class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+      </label>
+
+      <!-- Optional Photo Evidence -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="text-light-on-surface">4. Attach Photo (Optional)</span>
+        <label class="min-h-[56px] p-gutter-md rounded-md border border-dashed border-light-outline bg-light-surface-container-low flex items-center justify-center gap-gutter-sm cursor-pointer">
+          <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">add_a_photo</span>
+          <span data-design-text-token="label-md" class="text-light-primary">Select JPG or PNG (Max 5 MB)</span>
+          <input type="file" accept="image/png,image/jpeg" class="sr-only">
+        </label>
+      </div>
+
+      <!-- Honest Offline Fallback Notice -->
+      <div class="p-gutter-md rounded-md bg-light-surface-container border border-light-outline-variant flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-light-on-surface text-title-md shrink-0" aria-hidden="true">offline_pin</span>
+        <p data-design-text-token="body-sm" class="text-light-on-surface">
+          If your connection drops, this report will be saved locally and queued for sync—it will not reach responders until confirmed online.
+        </p>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="w-full min-h-[52px] px-gutter-xl py-gutter-md rounded bg-emergency text-on-emergency hover:opacity-95 transition-opacity duration-state-change flex items-center justify-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+        <span data-design-text-token="label-lg">Submit Emergency Report</span>
+      </button>
+
+    </form>
+  </main>
+
+  <footer class="w-full bg-light-surface-container-low border-t border-light-outline-variant px-gutter-lg py-gutter-sm text-center">
+    <p data-design-text-token="body-sm" class="text-light-on-surface-variant">SURAKSHA NET supplements, and does not replace, official emergency services.</p>
+  </footer>
+
+
+</body></html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S01 Login — SURAKSHA NET</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d4b3a9fd705e0725===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emergency': '#DC2626',
+        'on-emergency': '#FFFFFF',
+        'emergency-tint': '#FEE2E2',
+        'on-emergency-tint': '#991B1B',
+        'medical': '#E11D48',
+        'on-medical': '#FFFFFF',
+        'medical-tint': '#FFE4E6',
+        'on-medical-tint': '#9F1239',
+        'fire': '#EA5808',
+        'on-fire': '#212121',
+        'fire-tint': '#FFEDD5',
+        'on-fire-tint': '#9A3412',
+        'security': '#7C3AED',
+        'on-security': '#FFFFFF',
+        'security-tint': '#EDE9FE',
+        'on-security-tint': '#5B21B6',
+        'resolved': '#0D9488',
+        'on-resolved': '#1D1D1D',
+        'resolved-tint': '#CCFBF1',
+        'on-resolved-tint': '#115E59',
+        'warning': '#F59E0B',
+        'on-warning': '#172033',
+        'warning-tint': '#FEF3C7',
+        'on-warning-tint': '#92400E',
+        'announcement': '#2563EB',
+        'on-announcement': '#FFFFFF',
+        'announcement-tint': '#DBEAFE',
+        'on-announcement-tint': '#1E40AF',
+        'confidential': '#6D5BD0',
+        'on-confidential': '#FFFFFF',
+        'confidential-tint': '#EDE9FE',
+        'on-confidential-tint': '#4C1D95',
+        'light-primary': '#0B1220',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#142238',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#142238',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#172033',
+        'light-background': '#F4F6FA',
+        'light-on-background': '#172033',
+        'light-surface': '#F4F6FA',
+        'light-on-surface': '#172033',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface-variant': '#637289',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#0B1220',
+        'dark-primary-container': '#142238',
+        'dark-on-primary-container': '#F4F6FA',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0B1220',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F4F6FA',
+        'dark-surface': '#142238',
+        'dark-on-surface': '#F4F6FA',
+        'dark-surface-container-lowest': '#0B1220',
+        'dark-surface-container-low': '#142238',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#334155',
+        'dark-error': '#F87171',
+        'dark-on-error': '#0B1220',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body min-h-screen flex flex-col justify-between">
+
+  <!-- Persistent Demo Banner -->
+  <div role="status" class="w-full bg-warning-tint border-b border-warning text-on-warning-tint px-gutter-lg py-gutter-xs flex items-center justify-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+    <span data-design-text-token="label-md">DEMO MODE — SIMULATED DATA · Demo login is not secure authentication.</span>
+  </div>
+
+  <!-- Main Dark 3D Campus Backdrop + Liquid-Glass Card -->
+  <main class="relative flex-1 flex items-center justify-center p-gutter-xl overflow-hidden">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtYNfiicHHS_Of8f_FvLWwbYfXwH-C6vXJP1QPIAw6Su466jZzplZL7BwSTz2xY9FqbdPSMJFc7EsZXeTG7IJxdkn2AnuXLQKITO4D2ABQohpsFdK8EKDxhZx-1NWQaaEW-IsDjtcI047aqMDrHUrd5oIhDRP80xNJ6oZN1XZbT7SzeoXdT3Xty11LlzuK-ze9SUwbqXrPHCbeJtb4J8FwhMj2KrOIQONhH16Jz4Zt8YIhTgSkSxeMBMSnhdAjOQ" alt="Isometric 3D connected campus map with 6 zones and active alert routing" class="absolute inset-0 w-full h-full object-cover opacity-45" data-stitch-original-src="372ce0ff3267637b===../../images/campus_isometric_dark.jpg">
+    <div class="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+      <!-- Left Brand & Campus Context -->
+      <section class="lg:col-span-6 flex flex-col gap-gutter-lg p-gutter-lg bg-dark-background/80 rounded-lg border border-dark-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded bg-emergency flex items-center justify-center text-on-emergency">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield_with_heart</span>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tracking-tight">SURAKSHA NET</span>
+        </div>
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-dark-on-surface text-balance">
+          The Right Alert. The Right People. At The Right Time.
+        </h1>
+        <p data-design-text-token="body-lg" class="text-dark-on-surface-variant text-pretty">
+          Campus emergency reporting and coordinated response across Block A, Block B, Library, Hostel, Canteen, and Playground.
+        </p>
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm">
+          <div class="p-gutter-sm rounded bg-dark-surface border border-dark-outline-variant">
+            <span data-design-text-token="label-sm" class="text-dark-on-surface-variant block">Active Zones</span>
+            <span data-design-text-token="title-md" class="text-dark-on-surface tabular-nums">6 Zones</span>
+          </div>
+          <div class="p-gutter-sm rounded bg-dark-surface border border-dark-outline-variant">
+            <span data-design-text-token="label-sm" class="text-dark-on-surface-variant block">Routing</span>
+            <span data-design-text-token="title-md" class="text-dark-on-surface">Zone-Aware</span>
+          </div>
+          <div class="p-gutter-sm rounded bg-dark-surface border border-dark-outline-variant">
+            <span data-design-text-token="label-sm" class="text-dark-on-surface-variant block">Offline Queue</span>
+            <span data-design-text-token="title-md" class="text-dark-on-surface">Local Sync</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Liquid-Glass Login Card (permitted exception) -->
+      <section class="lg:col-span-6 bg-light-surface-container-lowest/90 backdrop-blur-[20px] border border-light-on-primary rounded-xl p-gutter-xl shadow-lg text-light-on-surface flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Sign In to Campus Portal</h2>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-tint text-on-warning-tint">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">info</span>
+              <span data-design-text-token="label-sm">DEMO</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-sm" class="text-light-on-surface">Select a demo role below or enter credentials to preview role-routed views.</p>
+        </header>
+
+        <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="text-light-on-surface">Campus Email</span>
+            <input id="emailInput" type="email" value="student@suraksha.demo" class="min-h-[44px] px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="text-light-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <input id="passwordInput" type="password" value="Demo@1234" class="w-full min-h-[44px] pl-gutter-md pr-12 py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary" required>
+              <button type="button" onclick="const p=document.getElementById(&#39;passwordInput&#39;); p.type=p.type===&#39;password&#39;?&#39;text&#39;:&#39;password&#39;;" aria-label="Show or hide password" class="absolute right-1 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <button type="submit" class="min-h-[44px] w-full rounded bg-light-primary text-light-on-primary hover:bg-light-secondary transition-colors duration-state-change flex items-center justify-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Sign In to Role Dashboard</span>
+          </button>
+        </form>
+
+        <!-- Demo Account Quick-Fill -->
+        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="text-light-on-surface uppercase tracking-wide">Quick-Fill Demo Accounts (Password: Demo@1234)</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" onclick="document.getElementById(&#39;emailInput&#39;).value=&#39;student@suraksha.demo&#39;" class="min-h-[44px] px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-left flex items-center justify-between">
+              <span data-design-text-token="label-md" class="text-light-on-surface">Student</span>
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">school</span>
+            </button>
+            <button type="button" onclick="document.getElementById(&#39;emailInput&#39;).value=&#39;faculty@suraksha.demo&#39;" class="min-h-[44px] px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-left flex items-center justify-between">
+              <span data-design-text-token="label-md" class="text-light-on-surface">Faculty</span>
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">supervisor_account</span>
+            </button>
+            <button type="button" onclick="document.getElementById(&#39;emailInput&#39;).value=&#39;responder@suraksha.demo&#39;" class="min-h-[44px] px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-left flex items-center justify-between">
+              <span data-design-text-token="label-md" class="text-light-on-surface">Responder</span>
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">local_police</span>
+            </button>
+            <button type="button" onclick="document.getElementById(&#39;emailInput&#39;).value=&#39;admin@suraksha.demo&#39;" class="min-h-[44px] px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-left flex items-center justify-between">
+              <span data-design-text-token="label-md" class="text-light-on-surface">Admin</span>
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">admin_panel_settings</span>
+            </button>
+          </div>
+          <p data-design-text-token="body-sm" class="text-light-on-surface">
+            Notice: Frontend route guards are for demo UX only; backend API enforces real permissions.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="w-full bg-dark-surface border-t border-dark-outline-variant px-gutter-xl py-gutter-md text-center">
+    <p data-design-text-token="body-sm" class="text-dark-on-surface-variant">SURAKSHA NET supplements, and does not replace, official emergency services.</p>
+  </footer>
+
+
+</body></html>
